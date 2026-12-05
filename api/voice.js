@@ -46,17 +46,17 @@ module.exports = async function (req, res) {
       }
     );
 
-    if (!response.ok) {
-      console.error(
-        "ElevenLabs error:",
-        response.status
-      );
+   if (!response.ok) {
+  const details = await response.json().catch(() => ({}));
 
-      return res.status(502).json({
-        error: "Voice generation failed",
-        status: response.status
-      });
-    }
+  console.error("ElevenLabs error:", response.status, details.detail);
+
+  return res.status(502).json({
+    error: "Voice generation failed",
+    status: response.status,
+    code: details.detail?.status || "unknown"
+  });
+}
 
     const audio = Buffer.from(
       await response.arrayBuffer()
