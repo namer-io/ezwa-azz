@@ -38,8 +38,7 @@ module.exports = async function (req, res) {
         },
         body: JSON.stringify({
           text: text.trim(),
-          model_id: "eleven_v3",
-          voice_settings: {
+model_id: "eleven_multilingual_v2",          voice_settings: {
             stability: 0.5
           }
         })
