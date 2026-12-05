@@ -49,10 +49,19 @@ module.exports = async function (req, res) {
     );
 
     if (!response.ok) {
-      return res.status(502).json({
-        error: "Gemini request failed"
-      });
-    }
+  const details = await response.json().catch(() => ({}));
+
+  console.error("Gemini error", {
+    status: response.status,
+    code: details.error?.status
+  });
+
+  return res.status(502).json({
+    error: "Gemini request failed",
+    status: response.status,
+    code: details.error?.status
+  });
+}
 
     const data = await response.json();
 
