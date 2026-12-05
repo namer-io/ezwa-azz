@@ -24,9 +24,9 @@ module.exports = async function (req, res) {
 
   try {
     const response = await fetch(
-    https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent
-        method: "POST",
-        headers: {
+"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+{
+  method: "POST",        headers: {
           "Content-Type": "application/json",
           "x-goog-api-key": apiKey
         },
