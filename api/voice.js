@@ -5,9 +5,8 @@ module.exports = async function (req, res) {
     });
   }
 
-  const apiKey = process.env.ELEVENLABS_API_KEY;
-  const voiceId = "2bnoa3wtrtcUW41TrSJM";
-
+const apiKey = process.env.ELEVENLABS_API_KEY;
+const voiceId = process.env.ELEVENLABS_VOICE_ID;
   if (!apiKey) {
     return res.status(500).json({
       error: "ElevenLabs API key missing"
